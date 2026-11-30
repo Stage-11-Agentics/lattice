@@ -258,8 +258,8 @@ The mode still controls *how* the review runs:
 | `plan_review_mode` value | What the planner does |
 |--------------------------|----------------------|
 | `single` (default) | Spawns one review agent |
-| `triple` | **Trident plan review** — spawns three agents (claude, codex, gemini) in parallel, merges their findings into one artifact |
-| `inline` | Reviews the plan in-session (use when codex/gemini aren't available, or for small/throwaway projects). Auto-fire is a no-op for inline mode — there is no subprocess to spawn. |
+| `triple` | **Trident plan review** — splits one new pane in the caller's c11 workspace and runs `/trident-plan-review` there (Claude, Codex and Grok) |
+| `inline` | Reviews the plan in-session (use when codex isn't available, or for small/throwaway projects). Auto-fire is a no-op for inline mode — there is no subprocess to spawn. |
 
 When `plan_approval` is `human`, the CLI automatically sets the `needs-human` flag after `lattice plan-review` completes and leaves the task in `planned` (no status move). Wait for human approval — and for the flag to be cleared — before proceeding to `in_progress`.
 
@@ -373,7 +373,7 @@ These settings in `.lattice/config.json` control review behavior:
 
 **`inline`** — review happens in the same agent session (no subprocess spawned).
 **`single`** — one review agent is spawned; result stored as a `review` or `plan-review` artifact.
-**`triple`** — three agents (claude, codex, gemini) run in parallel; individual results stored as `review-individual` artifacts; a merged result stored as `review` or `plan-review`.
+**`triple`** — one new pane in the caller's c11 workspace runs `/trident-{code,plan}-review` (Claude, Codex and Grok) and owns the triage and the task advance.
 
 ### Auto-fire Conventions (LAT-211, opt-in)
 

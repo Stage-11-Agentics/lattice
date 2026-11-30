@@ -310,7 +310,7 @@ The mode controls *how* the review runs:
 |--------------------------|----------------------|
 | `single` (default) | One headless `claude -p` subprocess runs the plan review. No c11 surface. |
 | `triple` | Splits one new pane in the caller's c11 workspace and runs `/trident-plan-review` there. The pane owns trident and the task advance. CLI returns immediately. Requires c11. |
-| `inline` | Reviews the plan in-session (use when codex/gemini aren't available, or for small/throwaway projects). Auto-fire is a no-op for inline. |
+| `inline` | Reviews the plan in-session (use when codex isn't available, or for small/throwaway projects). Auto-fire is a no-op for inline. |
 
 When `plan_approval` is `human`, the CLI automatically sets the `needs_human` flag after `lattice plan-review` completes — the task stays in `planned`. Wait for human approval (the human clears the flag) before proceeding to `in_progress`.
 

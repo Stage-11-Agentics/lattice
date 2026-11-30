@@ -1,4 +1,4 @@
-"""Tiny stand-in for claude/codex/gemini used by agent_spawn integration tests.
+"""Tiny stand-in for claude/codex used by agent_spawn integration tests.
 
 Reads ``$LATTICE_AGENT_PROMPT``, writes a deterministic block to
 ``$LATTICE_AGENT_OUTPUT``, and exits 0. Honors the ``$LATTICE_FAKE_BEHAVIOR``

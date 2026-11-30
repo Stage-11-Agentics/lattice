@@ -282,7 +282,7 @@ class TestFailureTracking:
         assert count_agent_failures(lattice_dir, "claude") == 0
 
     def test_count_empty(self, lattice_dir: Path) -> None:
-        assert count_agent_failures(lattice_dir, "gemini") == 0
+        assert count_agent_failures(lattice_dir, "third") == 0
 
     def test_record_failure_fsyncs_jsonl_append(
         self, lattice_dir: Path, monkeypatch: pytest.MonkeyPatch

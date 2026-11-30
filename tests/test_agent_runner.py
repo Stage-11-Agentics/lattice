@@ -167,7 +167,7 @@ def test_merge_waiter_assembles_inputs_and_invokes_merge(
 ) -> None:
     """Merge-waiter polls upstream sentinels then executes the merge agent."""
     upstream = []
-    for agent in ("claude", "codex", "gemini"):
+    for agent in ("claude", "codex", "third"):
         d = tmp_path / agent
         d.mkdir()
         (d / "output.md").write_text(f"{agent} review body", encoding="utf-8")
@@ -211,4 +211,4 @@ def test_merge_waiter_assembles_inputs_and_invokes_merge(
     filled = (merge_prompt.parent / "merge_prompt_filled.md").read_text(encoding="utf-8")
     assert "claude review body" in filled
     assert "codex review body" in filled
-    assert "gemini review body" in filled
+    assert "third review body" in filled

@@ -301,7 +301,7 @@ Define interface contracts (protocols, API shapes, shared types) before launchin
 High-stakes changes get multiple perspectives. Launch review agents from different models against the same diff:
 
 1. Task moves to `review`
-2. Claude, Codex, and Gemini each review independently
+2. Claude, Codex, and Grok each review independently
 3. Each writes findings and attaches them as artifacts
 4. A synthesis agent merges into one report
 5. You read the synthesis and decide

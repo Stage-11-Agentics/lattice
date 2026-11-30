@@ -77,7 +77,7 @@ HOST_SESSION_ENV_VARS: tuple[str, ...] = (
 def scrub_host_session_env(env: MutableMapping[str, str]) -> None:
     """Remove host-session identity vars from ``env`` in place.
 
-    Call this on the env of any headless ``claude`` / ``codex`` / ``gemini``
+    Call this on the env of any headless ``claude`` / ``codex``
     spawn so the child does not inherit the firing session's c11/cmux identity
     (which would make it rename the parent's tab) or ``CLAUDECODE`` (false
     nesting). Idempotent; missing vars are ignored. Mutates the mapping the
@@ -183,6 +183,8 @@ def _agent_cli_command(agent_type: str, prompt_file: str, output_file: str) -> s
 
     Mirrors the legacy ``core.review._build_agent_command`` shape so the
     behaviour of the headless backend matches today's ``spawn_agent``.
+    There is no ``gemini`` type: Google is an untrusted provider for Stage 11
+    work, so a request for it fails as an unknown agent type.
     """
     instruction = f"Read {prompt_file} and follow the instructions. Write output to {output_file}"
     if agent_type == "claude":
@@ -192,8 +194,6 @@ def _agent_cli_command(agent_type: str, prompt_file: str, output_file: str) -> s
         )
     if agent_type == "codex":
         return f'codex exec --full-auto --skip-git-repo-check "{instruction}"'
-    if agent_type == "gemini":
-        return f'gemini -m gemini-3-pro-preview --yolo "{instruction}"'
     return None
 
 

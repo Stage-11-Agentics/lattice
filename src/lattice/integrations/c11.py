@@ -5,7 +5,7 @@ For each ``spawn_many`` call this backend:
 1. Creates a new workspace via ``c11 new-workspace`` and renames it to
    the workspace label (typically ``review:<short-id>``).
 2. Builds a 2x2 pane grid: top-left = first agent (default ``claude``),
-   top-right = second (``codex``), bottom-left = third (``gemini``),
+   top-right = second (``codex``), bottom-left = third,
    bottom-right = an optional merge slot (kept idle if ``requests`` only
    has three entries — the orchestrator drives the merge fan-in via the
    wrapper, not this backend).
