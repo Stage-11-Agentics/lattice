@@ -55,10 +55,9 @@ Follow the `/team_three_review` process adapted for this context:
    - `notes/.tmp/team-review-standard.md`
    - `notes/.tmp/team-review-critical.md`
 
-3. Launch 6 review agents in parallel:
+3. Launch 4 review agents in parallel (never the Gemini CLI: Google is an untrusted provider):
    - Claude standard + critical
    - Codex standard + critical
-   - Gemini standard + critical
 
 4. Wait for all agents to complete.
 

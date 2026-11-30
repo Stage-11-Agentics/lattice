@@ -107,7 +107,7 @@ class TestHeadlessBackendEndToEnd:
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         _patch_command(monkeypatch, behavior="ok")
-        reqs = [_make_request(tmp_path, a) for a in ("claude", "codex", "gemini")]
+        reqs = [_make_request(tmp_path, a) for a in ("claude", "codex", "third")]
         results = spawn_many(reqs, workspace_label="test", backend=HeadlessBackend())
         assert len(results) == 3
         assert all(r.success for r in results), [r.error for r in results]

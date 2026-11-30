@@ -215,7 +215,7 @@ class TestReviewStatus:
             "agents": [
                 {"name": "claude", "status": "done", "artifact_id": "art_123"},
                 {"name": "codex", "status": "running", "artifact_id": None},
-                {"name": "gemini", "status": "failed", "artifact_id": None},
+                {"name": "third", "status": "failed", "artifact_id": None},
             ],
         }
         write_review_state(lattice_dir, state)

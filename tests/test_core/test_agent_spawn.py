@@ -78,11 +78,9 @@ class TestAgentCliCommand:
         assert "codex exec" in cmd
         assert "--full-auto" in cmd
 
-    def test_gemini_command(self) -> None:
-        cmd = _agent_cli_command("gemini", "/p", "/o")
-        assert cmd is not None
-        assert "gemini" in cmd
-        assert "--yolo" in cmd
+    def test_gemini_is_refused(self) -> None:
+        """Google is an untrusted provider: no reviewer runs the Gemini CLI."""
+        assert _agent_cli_command("gemini", "/p", "/o") is None
 
     def test_unknown_returns_none(self) -> None:
         assert _agent_cli_command("mystery", "/p", "/o") is None
@@ -237,7 +235,7 @@ class TestPollSentinels:
         """The loop must wait for the slow request's deadline without busy-spinning."""
         fast_a = _make_request(tmp_path, "claude", timeout=2)
         fast_b = _make_request(tmp_path, "codex", timeout=2)
-        slow = _make_request(tmp_path, "gemini", timeout=1)
+        slow = _make_request(tmp_path, "third", timeout=1)
 
         # Land sentinels for the two fast ones immediately.
         for req in (fast_a, fast_b):
@@ -247,7 +245,7 @@ class TestPollSentinels:
         started = {
             "claude": time.monotonic(),
             "codex": time.monotonic(),
-            "gemini": time.monotonic(),
+            "third": time.monotonic(),
         }
         results = poll_sentinels(
             [fast_a, fast_b, slow],
@@ -258,8 +256,8 @@ class TestPollSentinels:
         by_agent = {r.agent: r for r in results}
         assert by_agent["claude"].success is True
         assert by_agent["codex"].success is True
-        assert by_agent["gemini"].success is False
-        assert "timed out" in by_agent["gemini"].error
+        assert by_agent["third"].success is False
+        assert "timed out" in by_agent["third"].error
 
     def test_late_sentinel_after_timeout_is_ignored(self, tmp_path: Path) -> None:
         """Once a request times out, a sentinel that arrives later is not re-read."""
